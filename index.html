@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>HEXact</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- Already played today -->
+  <section id="screen-alreadyPlayed" class="screen">
+    <div class="already-played-badge">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="4,13 10,19 20,6"></polyline>
+      </svg>
+    </div>
+    <p class="headline">You've filled this day in!</p>
+  </section>
+
+  <!-- Reveal: title phase then swatch phase -->
+  <section id="screen-reveal" class="screen">
+    <div id="reveal-title" class="reveal-phase">
+      <h1 class="title-wordmark"><span class="rainbow-text">HEX</span><span class="label-text">act Match</span></h1>
+      <p id="reveal-date" class="reveal-date"></p>
+    </div>
+    <div id="reveal-swatch" class="reveal-phase hidden">
+      <div class="swatch-card">
+        <div id="swatch-box" class="swatch-box-hero">
+          <div id="swatch-box-fill" class="swatch-box-hero-fill"></div>
+        </div>
+        <p id="swatch-hex" class="mono-hex">
+          <span class="hex-prefix">#</span><span class="digit">0</span><span class="digit">0</span><span class="digit">0</span><span class="digit">0</span><span class="digit">0</span><span class="digit">0</span>
+        </p>
+      </div>
+      <div id="reveal-prompt" class="reveal-prompt hidden">
+        <div id="reveal-prompt-lines" class="prompt-lines"></div>
+        <button id="reveal-prompt-next" class="prompt-next-button hidden" aria-label="Next line">
+          Next <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Camera: live getUserMedia preview, not a handoff to the OS camera app -->
+  <section id="screen-camera" class="screen">
+    <div class="camera-stage">
+      <video id="camera-video" class="camera-video" autoplay playsinline muted></video>
+      <button id="shutter-button" class="shutter-button" aria-label="Take photo"></button>
+
+      <div id="camera-error" class="camera-error hidden">
+        <p id="camera-error-text"></p>
+        <button id="camera-retry-button" class="secondary-button-dark">Try again</button>
+        <label class="secondary-button-dark file-fallback-label">
+          Choose a photo instead
+          <input type="file" id="camera-fallback-input" accept="image/*" capture="environment" hidden />
+        </label>
+      </div>
+
+      <!-- Practice round only: a brief, large coach-mark that fades in when
+           the camera opens, then fades itself out — never blocks taps. -->
+      <div id="camera-overlay" class="camera-overlay hidden">
+        <p id="camera-overlay-text" class="camera-overlay-text"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Placement: drag to sample, release to confirm -->
+  <section id="screen-placement" class="screen">
+    <div id="placement-stage" class="placement-stage">
+      <canvas id="placement-canvas" class="placement-canvas"></canvas>
+
+      <div id="placement-circle" class="placement-circle hidden">
+        <div id="placement-circle-scale" class="placement-circle-scale">
+          <div id="circle-fill-el" class="circle-fill"></div>
+          <div class="circle-border-white"></div>
+          <div class="circle-border-rainbow"></div>
+        </div>
+      </div>
+
+      <div id="placement-preview" class="comparison-preview">
+        <div class="swatch-column">
+          <div id="preview-yours-box" class="swatch-box-small"></div>
+          <p class="swatch-label">Yours</p>
+          <p id="preview-yours-hex" class="mono-hex-small"></p>
+        </div>
+        <div class="swatch-column">
+          <div id="preview-target-box" class="swatch-box-small"></div>
+          <p class="swatch-label">Target</p>
+          <p id="preview-target-hex" class="mono-hex-small"></p>
+        </div>
+      </div>
+
+      <div id="placement-instruction" class="placement-instruction">Drag, then let go to lock in your HEXact match</div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section id="screen-results" class="screen">
+    <p id="results-practice-badge" class="practice-badge hidden">Practice Round</p>
+    <div id="results-comparison" class="comparison-preview static-visible">
+      <div class="swatch-column">
+        <div id="results-yours-box" class="swatch-box-plain"></div>
+        <p class="swatch-label">Yours</p>
+        <p id="results-yours-hex" class="mono-hex-small"></p>
+      </div>
+      <div class="swatch-column">
+        <div id="results-target-box" class="swatch-box-plain"></div>
+        <p class="swatch-label">Target</p>
+        <p id="results-target-hex" class="mono-hex-small"></p>
+      </div>
+    </div>
+    <div id="results-score-block" class="score-block">
+      <span id="results-score-number" class="score-number">0</span><span class="score-outof">/100</span>
+      <span id="results-descriptor" class="descriptor-badge"></span>
+    </div>
+  </section>
+
+  <!-- Shown only between the practice round and the real daily round -->
+  <section id="screen-practiceTransition" class="screen">
+    <p class="headline">Nice work!</p>
+    <p class="rainbow-text transition-headline">Now onto the real challenge</p>
+  </section>
+
+  <!-- Share card -->
+  <section id="screen-share" class="screen">
+    <div class="share-card-wrap">
+      <canvas id="share-canvas" width="320" height="420"></canvas>
+    </div>
+    <div class="share-actions">
+      <button id="share-button" class="rainbow-button">Share</button>
+      <button id="download-button" class="secondary-button">Download image</button>
+      <button id="done-button" class="secondary-button">Done</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="colormath.js"></script><script src="app.js"></script>
+</body>
+</html>
